@@ -13,20 +13,17 @@ A simple browser-based online food store page built with vanilla JavaScript.
 
 This was one of my mini projects in my JavaScript learning roadmap.
 
-The main goal of this project was to understand how regular expressions (Regex) work in JavaScript while also experimenting with soft UI animations and improving my front-end design skills.
+Yes you see a Ui designed and coded by UI because my ui is deleted in this moment I still don't know any thing about how to handle projects with git and it's importance so after deleted the UI i decided to replace the UI with AI to save some time
 
-Although this is a very small project and still contains several bugs, it remains one of my favorite projects. It was the first project where I started learning some basics of Figma and practiced planning a project before writing code, even if the project itself was simple and didn't include complex functionality.
-
-This project also introduced me to authentication concepts and helped me understand how systems like Google sign-in and GitHub account integration work. While these features were not implemented in the project, learning about them gave me a stronger foundation for future projects.
+I know that it is a useless project and doesn't has any idea about what projects really mean the code isn't organized the logic ( oops there isn't any logic here 🤣🤣🤣 ) but i want in this moment to fill like i finished a project only in this moment i don't understand any thing about architecture and project plans but i like it because it actually the first semi real project with javascript
 
 ---
 
 ## Features
 
-* Email validation using Regex
-* Password validation using Regex
-* Responsive design
-* Simple UI animations
+* recit calculations ( but don't trust the output/final )
+* a lot of spieces in food ( we are different )
+* Responsive design ( thanks to copliot he tired a lot with this design )
 
 ---
 
@@ -43,7 +40,7 @@ This project also introduced me to authentication concepts and helped me underst
 
 Open the live version here:
 
-[Launch App →](https://logwithjo.github.io/LoginPage)
+[Launch App →](https://logwithjo.github.io/bookish-couscous)
 
 ---
 
@@ -101,10 +98,8 @@ Open the live version here:
 
 ## What I Learned
 
-* Understanding how Regex works in JavaScript
-* Basic project planning before coding
-* Introductory Figma skills
-* Learning the fundamentals of authentication concepts
+* AI is very powerfull ( not a joke i couldn't really think that AI can build a thing like this )
+* Basic project planning before coding ( I learned it but didn't trained on it in this project )
 * Patience during development
 
-> Tomorrow will be better.
+> Getting 1 percent better every day counts for a lot in the long run.
