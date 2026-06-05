@@ -1,90 +1,110 @@
-# Calculate Restaurant - Restaurant Order System
+# Login Page
 
-A modern, responsive restaurant ordering and calculation system that allows customers to browse a menu, add items to their cart, and calculate totals with optional tax.
+A simple browser-based online food store page built with vanilla JavaScript.
+
+![App screenshot](./preview.png)
+
+![HTML](https://img.shields.io/badge/HTML-5-orange)
+![CSS](https://img.shields.io/badge/CSS-3-blue)
+![Tailwind](https://img.shields.io/badge/TailwindCSS-4-blue)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
+
+## About
+
+This was one of my mini projects in my JavaScript learning roadmap.
+
+The main goal of this project was to understand how regular expressions (Regex) work in JavaScript while also experimenting with soft UI animations and improving my front-end design skills.
+
+Although this is a very small project and still contains several bugs, it remains one of my favorite projects. It was the first project where I started learning some basics of Figma and practiced planning a project before writing code, even if the project itself was simple and didn't include complex functionality.
+
+This project also introduced me to authentication concepts and helped me understand how systems like Google sign-in and GitHub account integration work. While these features were not implemented in the project, learning about them gave me a stronger foundation for future projects.
+
+---
 
 ## Features
 
-### Menu Display
-- Interactive menu grid showing all available food items
-- Each item displays: name, price, and image
-- Visual hover effects on menu items
-- Favorite/heart button on each item
+* Email validation using Regex
+* Password validation using Regex
+* Responsive design
+* Simple UI animations
 
-### Shopping Cart
-- Add items to cart with a single click
-- Remove items from cart
-- Real-time cart item count in the header
-- View all selected items in the cart section
-- Individual item quantities displayed
+---
 
-### Price Calculation
-- Automatic subtotal calculation
-- Optional tax calculation (toggleable)
-- Configurable tax rate (default: 12%)
-- Real-time total updates
+## Built With
 
-### Additional Features
-- Process Order functionality
-- Clear Cart functionality
-- Responsive design (works on mobile and desktop)
-- Sticky cart section for easy access
+* **HTML5** — page structure
+* **CSS3** — styling
+* **TailwindCSS** — UI design and utility classes
+* **JavaScript** — application logic and interactions
 
-## Menu Items
+---
 
-| Item | Price |
-|------|-------|
-| Burger | $50 |
-| Fries | $15 |
-| Cheese | $20 |
-| Tea | $12 |
-| Juice | $25 |
-| Pizza | $80 |
-| Salad | $30 |
-| Hot Dog | $25 |
-| Chicken Wings | $35 |
-| Soda | $10 |
-| Coffee | $15 |
-| Pasta | $45 |
+## Getting Started
 
-## Technologies Used
+Open the live version here:
 
-- **HTML5** - Structure
-- **Tailwind CSS** - Styling (via CDN)
-- **JavaScript** - Functionality
-- **Font Awesome** - Icons
+[Launch App →](https://logwithjo.github.io/LoginPage)
+
+---
 
 ## Project Structure
 
+```text
+.
+├─ index.html
+├─ main.js
+├─ README.md
+├─ css/
+│  ├─ all.min.css
+│  └─ style.css
+├─ images/
+│  ├─ activity-01.png
+│  ├─ activity-02.png
+│  ├─ activity-03.png
+│  ├─ android-chrome-192x192.png
+│  ├─ android-chrome-512x512.png
+│  ├─ apple-touch-icon.png
+│  ├─ avatar.png
+│  ├─ avi.svg
+│  ├─ burger1.jpeg
+│  ├─ burger2.jpeg
+│  ├─ cheese.jpeg
+│  ├─ Chicken Wings.jpeg
+│  ├─ Coffee.jpeg
+│  ├─ course-01.jpg
+│  ├─ course-02.jpg
+│  ├─ course-03.jpg
+│  ├─ favicon-32x32.png
+│  ├─ fries.jpeg
+│  ├─ gettyimages-1257664628-612x612.jpg
+│  ├─ Hot Dog.jpeg
+│  ├─ Juice.jpeg
+│  ├─ Pasta.jpeg
+│  ├─ Pizza.jpeg
+│  ├─ restaurant_(1).png
+│  ├─ Salad.jpeg
+│  ├─ Soda.jpeg
+│  ├─ Tea.jpeg
+│  ├─ news-01.png
+│  ├─ news-02.png
+│  ├─ news-03.png
+│  └─ news-04.png
+└─ webfonts/
+   ├─ fa-brands-400.woff2
+   ├─ fa-regular-400.woff2
+   ├─ fa-solid-900.woff2
+   └─ fa-v4compatibility.woff2
+
 ```
-Calculate_Restaurant/
-├── index.html          # Main HTML file
-├── main.js             # JavaScript logic
-├── css/
-│   ├── all.min.css     # Font Awesome icons
-│   └── style.css       # Custom styles
-└── images/             # Food item images
-```
 
-## How to Use
+---
 
-1. Open `index.html` in any modern web browser
-2. Browse the menu items
-3. Click the "+" button or "Add to Cart" to add items
-4. Click the "-" button to remove items
-5. Toggle "Add Tax" to enable tax calculation
-6. Adjust tax rate if needed (default 12%)
-7. View the total in the cart section
-8. Click "Process Order" to complete the order
-9. Click "Clear Cart" to reset the order
+## What I Learned
 
-## Browser Support
+* Understanding how Regex works in JavaScript
+* Basic project planning before coding
+* Introductory Figma skills
+* Learning the fundamentals of authentication concepts
+* Patience during development
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## License
-
-This project is for educational purposes.
-
+> Tomorrow will be better.
