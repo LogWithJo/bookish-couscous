@@ -1,4 +1,4 @@
-# Login Page
+# Food Store Page
 
 A simple browser-based online food store page built with vanilla JavaScript.
 
@@ -13,17 +13,19 @@ A simple browser-based online food store page built with vanilla JavaScript.
 
 This was one of my mini projects in my JavaScript learning roadmap.
 
-Yes you see a Ui designed and coded by UI because my ui is deleted in this moment I still don't know any thing about how to handle projects with git and it's importance so after deleted the UI i decided to replace the UI with AI to save some time
+You may notice that the UI was designed with AI assistance. My original UI files were accidentally deleted, and at that time I still didn't know much about project management with Git or why version control is so important. Instead of rebuilding everything from scratch, I decided to use AI to save time and continue learning.
 
-I know that it is a useless project and doesn't has any idea about what projects really mean the code isn't organized the logic ( oops there isn't any logic here 🤣🤣🤣 ) but i want in this moment to fill like i finished a project only in this moment i don't understand any thing about architecture and project plans but i like it because it actually the first semi real project with javascript
+I know this project is very simple and doesn't fully represent what a complete project should look like. The code organization isn't great, and the logic... well, let's just say there isn't much logic here 🤣
+
+Still, I like this project because it feels like my first semi-real JavaScript project. At that point I was still learning the basics of architecture and project planning, but finishing it gave me the feeling that I had actually built something.
 
 ---
 
 ## Features
 
-* recit calculations ( but don't trust the output/final )
-* a lot of spieces in food ( we are different )
-* Responsive design ( thanks to copliot he tired a lot with this design )
+* Receipt calculations *(but don't trust the final output too much 😅)*
+* Multiple food options and categories
+* Responsive design *(thanks to Copilot for suffering with me during the design process 🤣)*
 
 ---
 
@@ -55,51 +57,21 @@ Open the live version here:
 │  ├─ all.min.css
 │  └─ style.css
 ├─ images/
-│  ├─ activity-01.png
-│  ├─ activity-02.png
-│  ├─ activity-03.png
-│  ├─ android-chrome-192x192.png
-│  ├─ android-chrome-512x512.png
-│  ├─ apple-touch-icon.png
-│  ├─ avatar.png
-│  ├─ avi.svg
-│  ├─ burger1.jpeg
-│  ├─ burger2.jpeg
-│  ├─ cheese.jpeg
-│  ├─ Chicken Wings.jpeg
-│  ├─ Coffee.jpeg
-│  ├─ course-01.jpg
-│  ├─ course-02.jpg
-│  ├─ course-03.jpg
-│  ├─ favicon-32x32.png
-│  ├─ fries.jpeg
-│  ├─ gettyimages-1257664628-612x612.jpg
-│  ├─ Hot Dog.jpeg
-│  ├─ Juice.jpeg
-│  ├─ Pasta.jpeg
-│  ├─ Pizza.jpeg
-│  ├─ restaurant_(1).png
-│  ├─ Salad.jpeg
-│  ├─ Soda.jpeg
-│  ├─ Tea.jpeg
-│  ├─ news-01.png
-│  ├─ news-02.png
-│  ├─ news-03.png
-│  └─ news-04.png
+│  ├─ ...
 └─ webfonts/
    ├─ fa-brands-400.woff2
    ├─ fa-regular-400.woff2
    ├─ fa-solid-900.woff2
    └─ fa-v4compatibility.woff2
-
 ```
 
 ---
 
 ## What I Learned
 
-* AI is very powerfull ( not a joke i couldn't really think that AI can build a thing like this )
-* Basic project planning before coding ( I learned it but didn't trained on it in this project )
+* AI can be a powerful tool for development
+* The importance of Git and version control
+* Basic project planning before coding
 * Patience during development
 
 > Getting 1 percent better every day counts for a lot in the long run.
