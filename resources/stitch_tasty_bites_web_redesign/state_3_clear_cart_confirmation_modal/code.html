@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State 3 — Clear Cart Confirmation Modal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F4F6FA',
+        'surface': '#FFFFFF',
+        'surface-inset': '#E9EDF4',
+        'primary': '#3249D6',
+        'primary-hover': '#2639B3',
+        'on-primary': '#FFFFFF',
+        'accent': '#E5A91A',
+        'on-accent-text': '#7A5200',
+        'on-surface': '#1A2133',
+        'on-surface-muted': '#5A6479',
+        'border': '#D8DEE9',
+        'border-strong': '#B5BFD1',
+        'success': '#1E7F54',
+        'success-surface': '#E3F4EB',
+        'on-success': '#FFFFFF',
+        'warning': '#A86400',
+        'warning-surface': '#FBEFD9',
+        'error': '#C23A3A',
+        'error-surface': '#FBE7E7',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'card': '10px',
+        'modal': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="font-body p-xl flex items-center justify-center" style="background-color: rgba(26, 33, 51, 0.45);">
+  <div role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="modal-title" aria-describedby="modal-body" class="w-full max-w-[420px] bg-surface border border-border rounded-modal p-xl flex flex-col gap-lg">
+    <header>
+      <h2 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+        Clear your cart?
+      </h2>
+    </header>
+
+    <div id="modal-body">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+        This removes all selected items and resets your order quantities to zero.
+      </p>
+    </div>
+
+    <footer class="flex items-center justify-end gap-md pt-xs">
+      <button type="button" class="px-lg py-sm min-h-[40px] rounded bg-surface border border-border hover:border-border-strong text-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Keep items</span>
+      </button>
+      <button type="button" class="px-lg py-sm min-h-[40px] rounded bg-error text-on-error font-label text-label-lg">
+        <span data-design-text-token="label-lg">Clear cart</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

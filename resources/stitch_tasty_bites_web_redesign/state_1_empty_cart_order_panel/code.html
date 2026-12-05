@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State 1 — Empty Cart Order Panel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F4F6FA',
+        'surface': '#FFFFFF',
+        'surface-inset': '#E9EDF4',
+        'primary': '#3249D6',
+        'primary-hover': '#2639B3',
+        'on-primary': '#FFFFFF',
+        'accent': '#E5A91A',
+        'on-accent-text': '#7A5200',
+        'on-surface': '#1A2133',
+        'on-surface-muted': '#5A6479',
+        'border': '#D8DEE9',
+        'border-strong': '#B5BFD1',
+        'success': '#1E7F54',
+        'success-surface': '#E3F4EB',
+        'on-success': '#FFFFFF',
+        'warning': '#A86400',
+        'warning-surface': '#FBEFD9',
+        'error': '#C23A3A',
+        'error-surface': '#FBE7E7',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'card': '10px',
+        'modal': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-on-surface font-body p-lg">
+  <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface border border-border rounded-card p-xl flex flex-col gap-lg">
+    <header class="flex items-baseline justify-between gap-md pb-md border-b border-border">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+        Your order
+      </h2>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+        0 items
+      </span>
+    </header>
+
+    <div class="py-2xl px-md rounded bg-surface-inset border border-border text-center flex flex-col items-center gap-sm">
+      <span class="material-symbols-outlined text-[28px] text-on-surface-muted" aria-hidden="true">receipt_long</span>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+        Your cart is empty. Add items from the menu to start an order.
+      </p>
+    </div>
+
+    <div class="pt-md border-t border-border flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-md">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Add tax</span>
+        <span class="inline-flex h-[24px] w-[44px] rounded-full border border-border bg-surface-inset">
+          <span class="inline-block h-[18px] w-[18px] translate-x-[2px] translate-y-[2px] rounded-full bg-surface border border-border"></span>
+        </span>
+      </div>
+
+      <dl class="flex flex-col gap-sm pt-sm border-t border-border">
+        <div class="flex items-center justify-between">
+          <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Subtotal</dt>
+          <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">$0.00</dd>
+        </div>
+        <div class="flex items-baseline justify-between pt-sm border-t border-border">
+          <dt data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Total</dt>
+          <dd data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$0.00</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="flex flex-col gap-sm pt-xs">
+      <button type="button" disabled class="w-full min-h-[44px] px-lg py-sm rounded bg-surface-inset text-on-surface-muted border border-border font-label text-label-lg cursor-not-allowed">
+        <span data-design-text-token="label-lg">Process order</span>
+      </button>
+      <button type="button" disabled class="w-full min-h-[44px] px-lg py-sm rounded bg-surface-inset text-on-surface-muted border border-border font-label text-label-lg cursor-not-allowed">
+        <span data-design-text-token="label-lg">Clear cart</span>
+      </button>
+    </div>
+  </article>
+
+
+</body></html>

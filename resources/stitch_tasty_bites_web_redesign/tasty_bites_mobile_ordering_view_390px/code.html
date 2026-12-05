@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasty Bites Restaurant — Mobile Ordering</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F4F6FA',
+        'surface': '#FFFFFF',
+        'surface-inset': '#E9EDF4',
+        'primary': '#3249D6',
+        'primary-hover': '#2639B3',
+        'on-primary': '#FFFFFF',
+        'accent': '#E5A91A',
+        'on-accent-text': '#7A5200',
+        'on-surface': '#1A2133',
+        'on-surface-muted': '#5A6479',
+        'border': '#D8DEE9',
+        'border-strong': '#B5BFD1',
+        'success': '#1E7F54',
+        'success-surface': '#E3F4EB',
+        'on-success': '#FFFFFF',
+        'warning': '#A86400',
+        'warning-surface': '#FBEFD9',
+        'error': '#C23A3A',
+        'error-surface': '#FBE7E7',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'card': '10px',
+        'modal': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    dialog::backdrop { background: rgba(26, 33, 51, 0.45); }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Mobile Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="px-lg h-[64px] flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <div class="w-[36px] h-[36px] rounded bg-surface-inset border border-border flex items-center justify-center text-primary shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">restaurant</span>
+          </div>
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface truncate">
+            Tasty Bites
+          </h1>
+        </div>
+
+        <button id="mobile-header-order-btn" type="button" aria-label="Jump to your order" class="inline-flex items-center gap-xs px-md min-h-[44px] rounded bg-surface border border-border hover:border-border-strong text-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">shopping_bag</span>
+          <span id="mobile-header-count" data-design-text-token="label-sm" class="inline-flex items-center justify-center min-w-[24px] h-[24px] px-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">4</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Single-Column Content -->
+    <main class="flex-1 px-lg py-xl flex flex-col gap-2xl pb-[104px]">
+
+      <!-- Menu Section -->
+      <section aria-labelledby="mobile-menu-heading" class="flex flex-col gap-lg">
+        <div class="flex items-baseline justify-between gap-md">
+          <h2 id="mobile-menu-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Our menu
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+            12 items
+          </span>
+        </div>
+
+        <div id="mobile-menu-list" class="grid grid-cols-1 gap-lg">
+          <!-- Populated by inline script -->
+        </div>
+      </section>
+
+      <!-- Order Summary Section -->
+      <section id="mobile-order-section" aria-labelledby="mobile-order-heading" tabindex="-1" class="bg-surface border border-border rounded-card p-lg flex flex-col gap-lg focus:outline-none">
+        <header class="flex items-baseline justify-between gap-md pb-md border-b border-border">
+          <h2 id="mobile-order-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Your order
+          </h2>
+          <span id="mobile-order-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+            4 items
+          </span>
+        </header>
+
+        <!-- Order Success Banner -->
+        <div id="mobile-success-banner" role="region" aria-label="Order confirmation" class="hidden rounded bg-success-surface border border-success/30 p-lg flex flex-col gap-md">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-[20px] text-success shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Order received</h3>
+              <p id="mobile-success-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums"></p>
+            </div>
+          </div>
+          <button id="mobile-start-new-btn" type="button" class="self-start min-h-[44px] px-lg rounded bg-surface border border-success/40 text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Start new order</span>
+          </button>
+        </div>
+
+        <!-- Empty Cart State -->
+        <div id="mobile-empty-state" class="hidden py-xl px-md rounded bg-surface-inset border border-border text-center flex flex-col items-center gap-sm">
+          <span class="material-symbols-outlined text-[28px] text-on-surface-muted" aria-hidden="true">receipt_long</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Your cart is empty. Add items from the menu to start an order.
+          </p>
+        </div>
+
+        <ul id="mobile-order-lines" class="divide-y divide-border" aria-label="Order items">
+          <!-- Populated by inline script -->
+        </ul>
+
+        <!-- Tax & Totals -->
+        <div class="pt-md border-t border-border flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md min-h-[44px]">
+            <label for="mobile-tax-toggle" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+              Add tax
+            </label>
+            <button id="mobile-tax-toggle" type="button" role="switch" aria-label="Toggle tax" aria-checked="true" class="relative inline-flex h-[28px] w-[48px] shrink-0 cursor-pointer items-center rounded-full border border-border bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span id="mobile-tax-thumb" class="pointer-events-none inline-block h-[20px] w-[20px] translate-x-[24px] rounded-full bg-surface transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <div id="mobile-tax-group" class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-md">
+              <label for="mobile-tax-input" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Tax rate (%)
+              </label>
+              <input id="mobile-tax-input" type="number" min="0" max="100" step="any" value="12" aria-describedby="mobile-tax-error" class="w-[100px] min-h-[44px] px-md rounded bg-surface-inset border border-border focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 text-right font-body text-body-md text-on-surface tabular-nums">
+            </div>
+            <p id="mobile-tax-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-on-surface bg-error-surface border border-error/30 px-sm py-xs rounded">
+              Please enter a valid tax rate between 0 and 100.
+            </p>
+          </div>
+
+          <dl class="flex flex-col gap-sm pt-sm border-t border-border">
+            <div class="flex items-center justify-between">
+              <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Subtotal</dt>
+              <dd id="mobile-subtotal" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">$145.00</dd>
+            </div>
+            <div id="mobile-tax-row" class="flex items-center justify-between">
+              <dt id="mobile-tax-label" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">Tax (12%)</dt>
+              <dd id="mobile-tax-amount" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">$17.40</dd>
+            </div>
+            <div class="flex items-baseline justify-between pt-sm border-t border-border">
+              <dt data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Total</dt>
+              <dd id="mobile-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$162.40</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <button id="mobile-process-btn" type="button" class="w-full min-h-[44px] px-lg rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Process order</span>
+          </button>
+          <button id="mobile-clear-btn" type="button" class="w-full min-h-[44px] px-lg rounded bg-surface border border-border hover:border-border-strong text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Clear cart</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Minimal Footer -->
+      <footer class="pt-lg border-t border-border flex flex-col gap-xs text-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          Thank you for dining with Tasty Bites Restaurant.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          © 2026 Tasty Bites Restaurant. All rights reserved.
+        </p>
+      </footer>
+    </main>
+
+    <!-- Sticky Bottom Order Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border px-lg py-md">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex flex-col">
+          <span id="sticky-bar-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">4 items</span>
+          <span id="sticky-bar-total" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">$162.40</span>
+        </div>
+        <button id="sticky-view-order-btn" type="button" class="min-h-[44px] px-xl rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">View order</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Clear Cart Confirmation Modal -->
+  <dialog id="mobile-clear-dialog" role="alertdialog" aria-labelledby="m-clear-title" aria-describedby="m-clear-desc" class="w-[calc(100%-32px)] max-w-[360px] bg-surface border border-border rounded-modal p-xl m-auto">
+    <div class="flex flex-col gap-lg">
+      <h2 id="m-clear-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Clear your cart?</h2>
+      <p id="m-clear-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">This removes all selected items and resets your order quantities to zero.</p>
+      <div class="flex items-center justify-end gap-md">
+        <button id="m-keep-btn" type="button" class="min-h-[44px] px-lg rounded bg-surface border border-border text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Keep items</span>
+        </button>
+        <button id="m-confirm-clear-btn" type="button" class="min-h-[44px] px-lg rounded bg-error text-on-error font-label text-label-lg">
+          <span data-design-text-token="label-lg">Clear cart</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="6e921a9065149aa9===../../images/burger.jpg|||3c4bd9bc18fd16a0===../../images/fries.jpg|||e209c2bb86563bf1===../../images/cheese.jpg|||a9e944d1df45df19===../../images/tea.jpg|||3edc2a9ddd46aed5===../../images/juice.jpg|||6bbff0d10c97fa10===../../images/pizza.jpg|||765783a424b5f425===../../images/salad.jpg|||33da9a9379626890===../../images/hot_dog.jpg|||8ae73918bf2a8604===../../images/chicken_wings.jpg|||7daf02ae2b69fe30===../../images/soda.jpg|||0c4bcd9f74138c61===../../images/coffee.jpg|||bc949c94ecf31594===../../images/pasta.jpg">
+    (function () {
+      const MENU_ITEMS = [
+        { id: 'burger', name: 'Burger', price: 50, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCpNIJ8viibssze9F3xXZ6A7NIfkY2aDV7-RvPmk7ENpDMZs_Prke-oXj979Xw4ZmfePChGIJhqBwFGMn5FS0PxTN59yWLoAdw5AZBYQIEM2-irGxTMJNDFuWlXFUEFb0R1XhmuP-q5XwabnVh4a5BZYaVUQIzR_z7GEPlB7AO6YjDOB3SfkMl8Jz8VjLky32cYuvS5Ll-ftpthlzFUdw6Rq7qbrCHarguliFVfKPA', icon: 'lunch_dining' },
+        { id: 'fries', name: 'Fries', price: 15, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDw0rvi37pfTAXfqMivTd5TXYi4aPBAL73c1lzcNMG20pX8HkT1hPUygGlwDUJ511xmK62HkQJGbUCoOJLd9zh9ILYzg1kk2rTFn6S5fwIWVumtTBXgN5q3G6faZEK208L1b5EFNYWwi_WvtSpoBeXjqcm8l3qKZEvKPkgMAZsdy2U_-4bE9UDPDJ2BTmoQR_OpVnBbjx0ND3FOTlwl8f4iV_5KS46ndtLqs-JoFw', icon: 'fastfood' },
+        { id: 'cheese', name: 'Cheese', price: 20, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB41lPKAB3rBMMHk9M5ZIjuH3aOXYISG0rErrBgxVb0Pl8Dngo2NYQMoJEMRCBBsneOBaMSs0QyVqQwjw7t5DRplHUJswKC4zUxzyj1cY3LClj_JrsmDzZrUtmz0cx1VsrCBp79OvBGpYP2FLgKUtJLiQFM8HYhF9LBp-9duYlno7wfMQWgmf2JcXlgtO--F-fqWcJNDNYBd2bIab14qR5SyaIqxySZzYIPm79V6z3D', icon: 'bakery_dining' },
+        { id: 'tea', name: 'Tea', price: 12, img: 'https://lh3.googleusercontent.com/aida/ALJJyrC9HPcFO3cYGz7wuZvxwkc1xBMmci5PA2vn2Bl6xIuFFJjZ1jQ4XXKP5Fa3wANgBX8uQ29Wjg_vfgHqktiggy25puxOUUb3rcaLAKECfZlFESZge5s5hwV8GM5YwooN0rtJkiSFtmA4YjjjRvoyd1IBw3NCGU7XFyIfQJ_cmaDNKCJegZQdUE24WE4qcCQIDnu6Nk445JrbD4H0CDhwEGV3O3PeHl_SDLsf3tw', icon: 'emoji_food_beverage' },
+        { id: 'juice', name: 'Juice', price: 25, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDioFO4oOOfYkFl9eHHq0G6ntMYL1ZDSjjLHtyzJv21dslcobz4V43HbbvQ4E95QMZD7EpbCJ2ZApEUgU6eZi8OPL-JRGY1qOZ0OjD7ayM-tVUTdp8I_v0-mkje5lttMUCR6kYkI80xCDgpIPEFxQjMNGphol3a6Ze8woJTseWUSkad9DWd_S7AXLMK_2lsT2Xy8ntRFlmL0NwJOlrsaPwf4ecL8dRMt8IDKoOwuqA', icon: 'local_bar' },
+        { id: 'pizza', name: 'Pizza', price: 80, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAVF2iqBMG8Q-z9oCifnY4WPcA3BNjQTvNERNXbfVxtqmIjyxhn4wRLiSeY8fGXliP3jw68OJjb_b1f7M4jS7ZlBFat8j-x7VwJ6nmsJed1bRmihII0LdLawun_4A27XmzNzrdHDYgzGZqyIs80E-GErjbR_7Jiaxe-yySwNTMDZU2r8eL276G2M2-xy3pYvetHwlHlq0cYW0-fJdx8d8Lxy4uqDihknZhUgQk8xQ', icon: 'local_pizza' },
+        { id: 'salad', name: 'Salad', price: 30, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBihIM-j2wkuJVHp8vUb5utn5J3vprR-z_bGM8zPNo19ZhbW1Y-SPoT-PWhcZ90lmyeue67Cvs0pxh2KekTnb_J_lK2NnjXjxeL0RMYrbdDY_OQnbZdidGyZ2k-HyHQFZp5UFX6s0glP1KTSictNE0wHdAL_npKkIVv8RydRzKetdp2olL1Hu6nYSkPZM7r9agHn7TMQdcDnoHhTnDY4ykfUzWNc8XGzU-UDMDGEXE', icon: 'eco' },
+        { id: 'hot_dog', name: 'Hot Dog', price: 25, img: 'https://lh3.googleusercontent.com/aida/ALJJyrC9LWit2qc1oLAKhiXMnR_pdo6KhBn7JtDFJj77adA_zsU688CfEyptmt2YoRwM-nQrgrp8W9Egi5ADfr07ryApurdpMsXCkQlE1NpH510Gay-h4pp19v9hp-ARxqFDo0j0XFjmmeJgzqAa2E6_I8Pp6VdeEQH3e1fzRbsWjKgz_frOZ5UqrhPlsp4f6X-8GSjiLzEl4XrquMKXWZSPZ6RqFNNvLLhXJ7kmZu_mCOAoyg', icon: 'fastfood' },
+        { id: 'chicken_wings', name: 'Chicken Wings', price: 35, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBmc17BIw9IlrZqT1pPRC9SqXVmhLgl31qDNdPdMw3kc9m7jy6oze1ZKMUWd42Fw-uqm-z9LvJKBwf5cnCqVHvY0whQREjLbmE_BOqsojxPPOFNXvrwequjGPotzrbbRQ08R_Me2YxA6XimYTbggvzqoFGcTeg6ruSzuW99itT9hvLKD8dt2LArE1qoZKT7Y_Es9dIwwVPOZqNLxPi179qfte_MipXk7DZ7V8D8nfPthBDfhj-1', icon: 'dinner_dining' },
+        { id: 'soda', name: 'Soda', price: 10, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAWVxUZuizco0ThgCuSpkGgz5fZpetJpajvg_zMf2P6tam-tSeDwzqpkP7dsLC8cMPkSmwQIRiQiNf1o_l9Teqjo3e24HpNZp4RJO8dgIiHCZrwvqQeS7-6POPUG9iHsgcxLU-8zKr50lx1d1THq2ZovJtj-Hrr6GJbk64GbE5gwXha6cfODgMP-24o3LRe9x66XOmeUBXVoNbc4bkNOjpdC6T0LK5E-DoJHC0u5A', icon: 'local_drink' },
+        { id: 'coffee', name: 'Coffee', price: 15, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBkp7weA_Ieetxijm32SY-Xfa_sPvzPBc_zPeUexScbEnNnCXQshFZog24v057od_ySUXXNEpUUCQ_tZ_cl4f8h4q5XPyF9SPV4rl0lY8bD8Andkrs23UJiELLoQr6-Dr2y1VITxggb2dgbojWv9SOb6-enlAKQUklRVe-zHkYhjWkQ1bCv7r2jgMYlSfOkj04SMddUBjNnaJRJKfG2LXyR0vAGp2fhLybkPKn3gio', icon: 'coffee' },
+        { id: 'pasta', name: 'Pasta', price: 45, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAOZKT-Ee1N0LiVqV1hdA7Gtk-6Dy9ajj_YVQxyfYO3DXm4H-Uof96fM7b0e9MYVT2v29N28Tg-q70iKsg1YVAVpK0fQ_0LeaMPqVwRZx3d3dUeLKXKLAHek8soirvgVRHnVTrHWmvGxSJsxIvT7UeiwNGklbig7O1g62DdjLu4gYrSPyFHxRqSTXPbP-r2nzHNugcYbarZJOynN6sIBuFJoAEctdGSRsLVPbi4vvg', icon: 'ramen_dining' }
+      ];
+
+      const state = {
+        quantities: { burger: 2, salad: 1, coffee: 1 },
+        favorites: { burger: true, pizza: true },
+        taxEnabled: true,
+        taxRateRaw: '12',
+        orderCompleted: false
+      };
+
+      const menuList = document.getElementById('mobile-menu-list');
+      const orderLines = document.getElementById('mobile-order-lines');
+      const emptyState = document.getElementById('mobile-empty-state');
+      const successBanner = document.getElementById('mobile-success-banner');
+      const successText = document.getElementById('mobile-success-text');
+      const headerCount = document.getElementById('mobile-header-count');
+      const orderSummary = document.getElementById('mobile-order-summary');
+      const stickyCount = document.getElementById('sticky-bar-count');
+      const stickyTotal = document.getElementById('sticky-bar-total');
+      const subtotalEl = document.getElementById('mobile-subtotal');
+      const taxRow = document.getElementById('mobile-tax-row');
+      const taxLabel = document.getElementById('mobile-tax-label');
+      const taxAmountEl = document.getElementById('mobile-tax-amount');
+      const totalEl = document.getElementById('mobile-total');
+      const taxToggle = document.getElementById('mobile-tax-toggle');
+      const taxThumb = document.getElementById('mobile-tax-thumb');
+      const taxGroup = document.getElementById('mobile-tax-group');
+      const taxInput = document.getElementById('mobile-tax-input');
+      const taxError = document.getElementById('mobile-tax-error');
+      const processBtn = document.getElementById('mobile-process-btn');
+      const clearBtn = document.getElementById('mobile-clear-btn');
+      const startNewBtn = document.getElementById('mobile-start-new-btn');
+      const clearDialog = document.getElementById('mobile-clear-dialog');
+      const orderSection = document.getElementById('mobile-order-section');
+
+      function fmt(v) { return '$' + v.toFixed(2); }
+      function getQty(id) { return state.quantities[id] || 0; }
+      function updateQty(id, d) {
+        state.orderCompleted = false;
+        const n = Math.max(0, getQty(id) + d);
+        if (n === 0) delete state.quantities[id];
+        else state.quantities[id] = n;
+        render();
+      }
+      function parseTax() {
+        const raw = state.taxRateRaw.trim();
+        if (raw === '') return { valid: false, value: 0 };
+        const n = Number(raw);
+        if (Number.isNaN(n) || n < 0 || n > 100) return { valid: false, value: 0 };
+        return { valid: true, value: n, display: raw };
+      }
+
+      function renderMenu() {
+        menuList.innerHTML = MENU_ITEMS.map(item => {
+          const qty = getQty(item.id);
+          const isFav = !!state.favorites[item.id];
+          const minusDisabled = qty === 0;
+          return `
+            <article class="bg-surface border border-border rounded-card p-lg flex flex-col gap-md">
+              <div class="relative aspect-[4/3] w-full rounded bg-surface-inset overflow-hidden border border-border">
+                <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                <div class="hidden w-full h-full flex flex-col items-center justify-center gap-xs text-on-surface-muted bg-surface-inset">
+                  <span class="material-symbols-outlined text-[32px]" aria-hidden="true">${item.icon}</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">${item.name}</span>
+                </div>
+                <button
+                  type="button"
+                  data-fav-id="${item.id}"
+                  aria-label="${isFav ? 'Remove ' + item.name + ' from favorites' : 'Save ' + item.name + ' to favorites'}"
+                  aria-pressed="${isFav}"
+                  class="absolute top-sm right-sm w-[44px] h-[44px] rounded-full bg-surface border border-border flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  <span class="material-symbols-outlined text-[20px] ${isFav ? 'text-accent' : 'text-on-surface-muted'}" style="font-variation-settings: 'FILL' ${isFav ? 1 : 0};" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <header class="flex items-baseline justify-between gap-sm">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">${item.name}</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">$${item.price}</span>
+              </header>
+              <footer class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs">
+                  <button
+                    type="button"
+                    data-dec-id="${item.id}"
+                    aria-label="Decrease ${item.name} quantity"
+                    ${minusDisabled ? 'disabled' : ''}
+                    class="w-[44px] h-[44px] rounded border border-border flex items-center justify-center ${minusDisabled ? 'bg-surface-inset text-on-surface-muted cursor-not-allowed opacity-60' : 'bg-surface text-on-surface'}"
+                  >
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span data-design-text-token="label-lg" class="min-w-[32px] h-[44px] px-xs rounded bg-surface-inset text-on-surface font-label text-label-lg flex items-center justify-center tabular-nums">${qty}</span>
+                  <button
+                    type="button"
+                    data-inc-id="${item.id}"
+                    aria-label="Increase ${item.name} quantity"
+                    class="w-[44px] h-[44px] rounded border border-border bg-surface text-on-surface flex items-center justify-center"
+                  >
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  data-add-id="${item.id}"
+                  class="flex-1 min-h-[44px] px-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg flex items-center justify-center"
+                >
+                  <span data-design-text-token="label-lg">Add to cart</span>
+                </button>
+              </footer>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderOrder() {
+        const active = MENU_ITEMS.filter(i => getQty(i.id) > 0);
+        const count = active.reduce((s, i) => s + getQty(i.id), 0);
+        const subtotal = active.reduce((s, i) => s + i.price * getQty(i.id), 0);
+        const countLabel = count === 1 ? '1 item' : `${count} items`;
+
+        headerCount.textContent = String(count);
+        orderSummary.textContent = countLabel;
+        stickyCount.textContent = countLabel;
+
+        successBanner.classList.toggle('hidden', !state.orderCompleted);
+        emptyState.classList.toggle('hidden', active.length > 0);
+        orderLines.classList.toggle('hidden', active.length === 0);
+
+        orderLines.innerHTML = active.map(i => {
+          const q = getQty(i.id);
+          return `
+            <li class="py-md flex items-center justify-between gap-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">${i.name}</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">$${i.price} each</span>
+              </div>
+              <div class="flex items-center gap-sm">
+                <button type="button" data-dec-id="${i.id}" aria-label="Remove one ${i.name}" class="w-[36px] h-[36px] rounded border border-border bg-surface text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                </button>
+                <span data-design-text-token="label-lg" class="min-w-[24px] h-[36px] rounded bg-surface-inset text-on-surface font-label text-label-lg flex items-center justify-center tabular-nums">${q}</span>
+                <button type="button" data-inc-id="${i.id}" aria-label="Add one ${i.name}" class="w-[36px] h-[36px] rounded border border-border bg-surface text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                </button>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums min-w-[60px] text-right">${fmt(i.price * q)}</span>
+              </div>
+            </li>
+          `;
+        }).join('');
+
+        taxToggle.setAttribute('aria-checked', String(state.taxEnabled));
+        taxToggle.classList.toggle('bg-primary', state.taxEnabled);
+        taxToggle.classList.toggle('bg-surface-inset', !state.taxEnabled);
+        taxThumb.classList.toggle('translate-x-[24px]', state.taxEnabled);
+        taxThumb.classList.toggle('translate-x-[2px]', !state.taxEnabled);
+        taxGroup.classList.toggle('hidden', !state.taxEnabled);
+
+        const taxParsed = parseTax();
+        let taxAmt = 0;
+        if (state.taxEnabled) {
+          taxRow.classList.remove('hidden');
+          if (taxParsed.valid) {
+            taxError.classList.add('hidden');
+            taxInput.classList.remove('border-error');
+            taxInput.classList.add('border-border');
+            taxAmt = subtotal * (taxParsed.value / 100);
+            taxLabel.textContent = `Tax (${taxParsed.display}%)`;
+            taxAmountEl.textContent = fmt(taxAmt);
+          } else {
+            taxError.classList.remove('hidden');
+            taxInput.classList.add('border-error');
+            taxInput.classList.remove('border-border');
+            taxLabel.textContent = 'Tax (—)';
+            taxAmountEl.textContent = '$0.00';
+          }
+        } else {
+          taxError.classList.add('hidden');
+          taxRow.classList.add('hidden');
+        }
+
+        const total = subtotal + taxAmt;
+        subtotalEl.textContent = fmt(subtotal);
+        totalEl.textContent = fmt(total);
+        stickyTotal.textContent = fmt(total);
+
+        const empty = active.length === 0;
+        const canCheckout = !empty && (!state.taxEnabled || taxParsed.valid);
+        processBtn.disabled = !canCheckout;
+        processBtn.className = canCheckout
+          ? 'w-full min-h-[44px] px-lg rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg'
+          : 'w-full min-h-[44px] px-lg rounded bg-surface-inset text-on-surface-muted border border-border font-label text-label-lg cursor-not-allowed';
+
+        clearBtn.disabled = empty;
+        clearBtn.className = !empty
+          ? 'w-full min-h-[44px] px-lg rounded bg-surface border border-border text-on-surface font-label text-label-lg'
+          : 'w-full min-h-[44px] px-lg rounded bg-surface-inset text-on-surface-muted border border-border font-label text-label-lg cursor-not-allowed';
+      }
+
+      function render() { renderMenu(); renderOrder(); }
+
+      document.addEventListener('click', (e) => {
+        const dec = e.target.closest('[data-dec-id]');
+        if (dec && !dec.disabled) { updateQty(dec.getAttribute('data-dec-id'), -1); return; }
+        const inc = e.target.closest('[data-inc-id]');
+        if (inc) { updateQty(inc.getAttribute('data-inc-id'), 1); return; }
+        const add = e.target.closest('[data-add-id]');
+        if (add) { updateQty(add.getAttribute('data-add-id'), 1); return; }
+        const fav = e.target.closest('[data-fav-id]');
+        if (fav) { const id = fav.getAttribute('data-fav-id'); state.favorites[id] = !state.favorites[id]; renderMenu(); }
+      });
+
+      taxToggle.addEventListener('click', () => { state.taxEnabled = !state.taxEnabled; renderOrder(); });
+      taxInput.addEventListener('input', (e) => { state.taxRateRaw = e.target.value; renderOrder(); });
+      processBtn.addEventListener('click', () => {
+        const active = MENU_ITEMS.filter(i => getQty(i.id) > 0);
+        if (!active.length) return;
+        const taxParsed = parseTax();
+        if (state.taxEnabled && !taxParsed.valid) return;
+        const count = active.reduce((s, i) => s + getQty(i.id), 0);
+        const sub = active.reduce((s, i) => s + i.price * getQty(i.id), 0);
+        const total = sub + (state.taxEnabled ? sub * (taxParsed.value / 100) : 0);
+        successText.textContent = `Your order for ${count} ${count === 1 ? 'item' : 'items'} (${fmt(total)}) is confirmed and being prepared.`;
+        state.orderCompleted = true;
+        renderOrder();
+      });
+      startNewBtn.addEventListener('click', () => { state.quantities = {}; state.orderCompleted = false; render(); });
+      clearBtn.addEventListener('click', () => { if (Object.keys(state.quantities).length) clearDialog.showModal(); });
+      document.getElementById('m-keep-btn').addEventListener('click', () => clearDialog.close());
+      document.getElementById('m-confirm-clear-btn').addEventListener('click', () => { state.quantities = {}; state.orderCompleted = false; clearDialog.close(); render(); });
+
+      function scrollToOrder() { orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); orderSection.focus({ preventScroll: true }); }
+      document.getElementById('sticky-view-order-btn').addEventListener('click', scrollToOrder);
+      document.getElementById('mobile-header-order-btn').addEventListener('click', scrollToOrder);
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

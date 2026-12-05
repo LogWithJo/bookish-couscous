@@ -1,77 +1,80 @@
-# Food Store Page
+# Tasty Bites Restaurant Order System
 
-A simple browser-based online food store page built with vanilla JavaScript.
+> A browser based restaurant menu and order calculator for adding food items, applying tax, and reviewing an order total.
 
-![App screenshot](./preview.png)
-
-![HTML](https://img.shields.io/badge/HTML-5-orange)
-![CSS](https://img.shields.io/badge/CSS-3-blue)
-![Tailwind](https://img.shields.io/badge/TailwindCSS-4-blue)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
-
-## About
-
-This was one of my mini projects in my JavaScript learning roadmap.
-
-You may notice that the UI was designed with AI assistance. My original UI files were accidentally deleted, and at that time I still didn't know much about project management with Git or why version control is so important. Instead of rebuilding everything from scratch, I decided to use AI to save time and continue learning.
-
-I know this project is very simple and doesn't fully represent what a complete project should look like. The code organization isn't great, and the logic... well, let's just say there isn't much logic here 🤣
-
-Still, I like this project because it feels like my first semi-real JavaScript project. At that point I was still learning the basics of architecture and project planning, but finishing it gave me the feeling that I had actually built something.
+![HTML5](https://img.shields.io/badge/HTML5-markup-orange)
+![CSS3](https://img.shields.io/badge/CSS3-styles-blue)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-yellow)
 
 ---
 
-## Features
+## Table of Contents
 
-* Receipt calculations *(but don't trust the final output too much 😅)*
-* Multiple food options and categories
-* Responsive design *(thanks to Copilot for suffering with me during the design process 🤣)*
-
----
-
-## Built With
-
-* **HTML5** — page structure
-* **CSS3** — styling
-* **TailwindCSS** — UI design and utility classes
-* **JavaScript** — application logic and interactions
+1. [Overview](#overview)
+2. [Demo](#demo)
+3. [Tech Stack](#tech-stack)
+4. [Getting Started](#getting-started)
+5. [Project Structure](#project-structure)
+6. [How It Works](#how-it-works)
+7. [Browser Support](#browser-support)
+8. [Credits](#credits)
 
 ---
+
+## Overview
+
+Tasty Bites is a small, client-side restaurant ordering demo. It renders a menu of 12 items and lets visitors add or remove quantities, view the current order, optionally add a tax rate, calculate the total, and clear or process the order. Processing an order displays a browser confirmation; the project does not submit orders to a server.
+
+## Demo
+
+Open the [live GitHub Pages demo](https://logwithjo.github.io/bookish-couscous/).
+
+## Tech Stack
+
+- HTML5 for page structure
+- CSS3 and Tailwind CSS via the Tailwind CDN for presentation
+- Vanilla JavaScript for menu rendering and order calculations
+- Font Awesome styles and webfonts for icons, plus Google Fonts and Material Symbols
 
 ## Getting Started
 
-Open the live version here:
+No build step or package installation is required. Clone the repository and serve its root directory with any static file server. For example, with Python:
 
-[Launch App →](https://logwithjo.github.io/bookish-couscous)
+```sh
+git clone https://github.com/LogWithJo/bookish-couscous.git
+cd bookish-couscous
+python3 -m http.server 8000
+```
 
----
+Then visit <http://localhost:8000>. The page loads Tailwind, Google Fonts, Material Symbols, and menu photographs from external URLs, so those resources require an internet connection.
 
 ## Project Structure
 
 ```text
 .
-├─ index.html
-├─ main.js
-├─ README.md
-├─ css/
-│  ├─ all.min.css
-│  └─ style.css
-├─ images/
-│  ├─ ...
-└─ webfonts/
-   ├─ fa-brands-400.woff2
-   ├─ fa-regular-400.woff2
-   ├─ fa-solid-900.woff2
-   └─ fa-v4compatibility.woff2
+├── index.html       # Page markup, menu data, and menu rendering
+├── main.js          # Cart state, quantity updates, tax, and totals
+├── css/
+│   ├── all.min.css  # Locally bundled Font Awesome styles
+│   └── style.css    # Additional stylesheet
+├── images/          # Image and icon assets
+├── webfonts/        # Locally bundled Font Awesome fonts
+└── resources/       # Design references and alternate HTML mockups
 ```
 
----
+The project keeps the single page and its menu rendering in `index.html`, with cart and calculation behavior in `main.js`. Static assets live in `images/` and `webfonts/`; design references are stored under `resources/`.
 
-## What I Learned
+## How It Works
 
-* AI can be a powerful tool for development
-* The importance of Git and version control
-* Basic project planning before coding
-* Patience during development
+- Menu items and their displayed prices are defined in `index.html`.
+- `main.js` keeps the order and item counts in in-memory JavaScript arrays. Reloading the page resets the order.
+- The tax checkbox reveals a percentage field; the total updates as items or the tax rate change.
+- **Process order** shows a browser alert with the current total. **Clear cart** asks for confirmation before removing all items.
 
-> Getting 1 percent better every day counts for a lot in the long run.
+## Browser Support
+
+The project does not declare a browser support matrix. It uses standard HTML, CSS, and JavaScript features and is intended for modern browsers with JavaScript enabled.
+
+## Credits
+
+Created as a learning project. The page uses Tailwind CSS from its CDN, Google Fonts, Material Symbols, Font Awesome assets, and externally hosted menu images.

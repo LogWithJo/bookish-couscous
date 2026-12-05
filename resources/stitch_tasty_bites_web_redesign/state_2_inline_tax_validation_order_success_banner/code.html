@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State 2 — Inline Tax Validation &amp; Order Success Banner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F4F6FA',
+        'surface': '#FFFFFF',
+        'surface-inset': '#E9EDF4',
+        'primary': '#3249D6',
+        'primary-hover': '#2639B3',
+        'on-primary': '#FFFFFF',
+        'accent': '#E5A91A',
+        'on-accent-text': '#7A5200',
+        'on-surface': '#1A2133',
+        'on-surface-muted': '#5A6479',
+        'border': '#D8DEE9',
+        'border-strong': '#B5BFD1',
+        'success': '#1E7F54',
+        'success-surface': '#E3F4EB',
+        'on-success': '#FFFFFF',
+        'warning': '#A86400',
+        'warning-surface': '#FBEFD9',
+        'error': '#C23A3A',
+        'error-surface': '#FBE7E7',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'card': '10px',
+        'modal': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-on-surface font-body p-lg flex flex-col gap-xl">
+
+  <!-- Inline Tax Validation State -->
+  <section class="w-full bg-surface border border-border rounded-card p-xl flex flex-col gap-md">
+    <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+      Inline tax validation
+    </h2>
+    <div class="flex flex-col gap-xs">
+      <div class="flex items-center justify-between gap-md">
+        <label for="state-tax-input" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          Tax rate (%)
+        </label>
+        <input id="state-tax-input" type="number" value="125" aria-invalid="true" aria-describedby="state-tax-err" class="w-[96px] h-[36px] px-md rounded bg-surface border border-error text-right font-body text-body-md text-on-surface tabular-nums">
+      </div>
+      <p id="state-tax-err" role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface bg-error-surface border border-error/30 px-sm py-xs rounded">
+        Please enter a valid tax rate between 0 and 100.
+      </p>
+    </div>
+  </section>
+
+  <!-- Order Success Banner State -->
+  <section class="w-full bg-surface border border-border rounded-card p-xl flex flex-col gap-md">
+    <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">
+      Post-checkout confirmation
+    </h2>
+    <div role="region" aria-label="Order confirmation" data-component-id="banner-success" data-component-type="banner" data-component-variant="success" class="rounded bg-success-surface border border-success/30 p-lg flex flex-col gap-md">
+      <div class="flex items-start gap-md">
+        <span class="material-symbols-outlined text-[20px] text-success shrink-0 mt-[2px]" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col gap-xs">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Order received</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">
+            Your order for 4 items ($162.40) is confirmed and being prepared.
+          </p>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="px-md py-xs rounded bg-surface border border-success/40 text-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm">Start new order</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+
+</body></html>

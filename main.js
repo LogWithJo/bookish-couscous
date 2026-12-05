@@ -80,7 +80,8 @@ function BillShow(Enter, Item) {
 		Child.appendChild(Grand3);
 		Child.appendChild(Grand4);
 	} else if (No === 0 && Enter === "-") {
-		document.getElementById(`Items${Item}`).remove();
+		const itemRow = document.getElementById(`Items${Item}`);
+		if (itemRow) itemRow.remove();
 	} else {
 		document.getElementById(`NumberOf${Item}`).innerHTML = No;
 		document.getElementById(`Item${Item}`).innerHTML = Item;
@@ -147,10 +148,9 @@ function Tax() {
 		TaxValue = 0;
 	}
 	document.getElementById("Tax").innerHTML = TaxValue;
-	if (TaxValue === 0) {
-		document.getElementById("TotalWithTax").classList.toggle("hidden");
-		document.getElementById("TaxDisplay").classList.toggle("hidden");
-	}
+	const taxIsEnabled = Yes.checked && TaxValue > 0;
+	document.getElementById("TotalWithTax").classList.toggle("hidden", !taxIsEnabled);
+	document.getElementById("TaxDisplay").classList.toggle("hidden", !taxIsEnabled);
 	return TaxValue;
 }
 function CalculateTotal() {

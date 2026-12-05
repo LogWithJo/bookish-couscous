@@ -5,194 +5,98 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Restaurant Order System</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
     <link rel="stylesheet" href="css/all.min.css" />
     <style>
       body {
-        font-family: "Quicksand", sans-serif;
+        font-family: "Instrument Sans", sans-serif;
       }
-      html {
-        scroll-behavior: smooth;
-      }
+      html { scroll-behavior: smooth; }
+      .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; overflow:hidden; white-space:nowrap; vertical-align:middle; }
+      #Items > div { display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:.5rem; padding:.75rem 0; border-bottom:1px solid #D8DEE9; }
+      #Items > div > div { font-size:.875rem; }
+      #Items > div > div:nth-child(2) { font-weight:600; }
+      #Items > div > div:nth-child(3)::before, #Items > div > div:nth-child(4)::before { content:"$"; }
     </style>
   </head>
-  <body class="bg-gray-100 min-h-screen">
-    <!-- Header -->
-    <header class="bg-orange-600 text-white shadow-lg sticky top-0 z-50">
-      <div class="container mx-auto px-4 py-4">
-        <div class="flex justify-between items-center">
+  <body class="bg-gray-100 min-h-screen text-gray-900" style="font-family:'Instrument Sans',sans-serif;background:#F4F6FA;color:#1A2133">
+    <div class="min-h-screen flex flex-col">
+      <header class="sticky top-0 z-50 bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 h-[72px] flex items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <i class="fas fa-utensils text-3xl"></i>
-            <h1 class="text-2xl md:text-3xl font-bold">
-              Tasty Bites Restaurant
-            </h1>
+            <div class="w-10 h-10 rounded bg-gray-100 border border-gray-200 flex items-center justify-center text-blue-700"><span class="material-symbols-outlined">restaurant</span></div>
+            <h1 class="text-2xl font-semibold" style="font-family:Newsreader,serif">Tasty Bites Restaurant</h1>
           </div>
-          <div class="flex items-center gap-4">
-            <button
-              class="relative bg-orange-700 hover:bg-orange-800 px-4 py-2 rounded-full transition"
-            >
-              <i class="fas fa-shopping-cart mr-2"></i>Cart
-              <span
-                id="CartNo"
-                class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center"
-                >0</span
-              >
-            </button>
-          </div>
+          <button class="relative inline-flex items-center gap-2 px-4 py-2 min-h-10 rounded bg-white border border-gray-200 hover:border-gray-400 transition" type="button">
+            <span class="material-symbols-outlined text-blue-700">shopping_bag</span><span class="font-semibold">Your order</span>
+            <span id="CartNo" class="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-blue-700 text-white text-xs">0</span>
+          </button>
         </div>
-      </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="container mx-auto px-4 py-8">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Menu Section -->
-        <div class="lg:col-span-2">
-          <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
-            <i class="fas fa-book-open mr-3 text-orange-600"></i>Our Menu
-          </h2>
-
-          <!-- Menu Grid -->
-          <div
-            class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4"
-            id="menu-grid"
-          >
-            <!-- Menu items will be rendered by JavaScript -->
-          </div>
-        </div>
-
-        <!-- Cart Section -->
-        <div class="lg:col-span-1">
-          <div
-            class="bg-white rounded-2xl shadow-xl sticky top-24 overflow-hidden"
-          >
-            <!-- Cart Header -->
-            <div class="bg-orange-600 text-white p-4">
-              <h3 class="text-xl font-bold flex items-center">
-                <i class="fas fa-shopping-basket mr-2"></i>Your Order
-              </h3>
-            </div>
-
-            <!-- Cart Items -->
-            <div class="p-4 max-h-80 overflow-y-auto" id="Items">
-              <p class="text-gray-500 text-center py-8">Your cart is empty</p>
-            </div>
-
-            <!-- Totals Section -->
-            <div class="border-t p-4 bg-gray-50">
-              <!-- Tax Toggle -->
-              <div class="mb-4">
-                <label class="flex items-center cursor-pointer">
-                  <input
-                    type="checkbox"
-                    id="YesTax"
-                    class="sr-only peer"
-                    onchange="ShowTax(this.checked)"
-                  />
-                  <div
-                    class="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-orange-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-600 relative"
-                  ></div>
-                  <span class="ml-3 text-gray-700 font-medium">Add Tax</span>
-                </label>
-
-                <!-- Tax Input -->
-                <div id="TaxInputContainer" class="hidden mt-3">
-                  <label class="block text-sm font-medium text-gray-700 mb-1"
-                    >Tax Rate (%)</label
-                  >
-                  <input
-                    type="number"
-                    id="TaxValueWritten"
-                    value="12"
-                    min="0"
-                    max="100"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
-                    oninput="CalculateTotal()"
-                  />
-                  <p id="TaxErrorMessage" class="text-red-500 text-xs mt-1"></p>
+      </header>
+      <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <section aria-labelledby="menu-heading" class="lg:col-span-8 flex flex-col gap-6">
+            <h2 id="menu-heading" class="text-2xl font-semibold" style="font-family:Newsreader,serif">Our menu</h2>
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"></div>
+          </section>
+          <aside aria-labelledby="order-heading" class="lg:col-span-4 lg:sticky lg:top-24">
+            <div class="bg-white border border-gray-200 rounded-xl p-6 flex flex-col gap-4">
+              <header class="flex items-baseline justify-between gap-3 pb-3 border-b border-gray-200">
+                <h2 id="order-heading" class="text-2xl font-semibold" style="font-family:Newsreader,serif">Your order</h2>
+                <span id="order-item-summary" class="text-sm text-gray-600">0 items</span>
+              </header>
+              <div class="p-2 max-h-72 overflow-y-auto" id="Items"><p class="text-gray-500 text-center py-8">Your cart is empty</p></div>
+              <div class="pt-3 border-t border-gray-200 flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-3">
+                  <label for="YesTax" class="font-semibold cursor-pointer">Add tax</label>
+                  <input type="checkbox" id="YesTax" class="h-5 w-5 accent-blue-700" onchange="ShowTax(this.checked)" />
                 </div>
+                <div id="TaxInputContainer" class="hidden flex flex-col gap-1">
+                  <label for="TaxValueWritten" class="text-sm text-gray-600">Tax rate (%)</label>
+                  <input type="number" id="TaxValueWritten" value="12" min="0" max="100" class="w-24 h-9 px-3 rounded bg-gray-100 border border-gray-200 text-right" oninput="CalculateTotal()" />
+                  <p id="TaxErrorMessage" class="text-red-700 text-xs"></p>
+                </div>
+                <dl class="flex flex-col gap-2 pt-2 border-t border-gray-200">
+                  <div class="flex items-center justify-between"><dt class="text-gray-600">Subtotal</dt><dd class="font-semibold">$<span id="TotalNoTax">0</span></dd></div>
+                  <div id="TaxDisplay" class="hidden flex items-center justify-between text-gray-600"><dt>Tax (<span id="Tax">0</span>%)</dt><dd class="font-semibold">$<span id="TotalWithTax">0</span></dd></div>
+                  <div class="flex items-baseline justify-between pt-2 border-t border-gray-200 text-xl font-semibold"><dt>Total</dt><dd>$<span id="Total">0</span></dd></div>
+                </dl>
               </div>
-
-              <!-- Totals -->
-              <div class="space-y-2">
-                <div class="flex justify-between text-gray-600">
-                  <span>Subtotal:</span>
-                  <span class="font-semibold"
-                    >$<span id="TotalNoTax">0</span></span
-                  >
-                </div>
-                <div
-                  id="TaxDisplay"
-                  class="hidden flex justify-between text-gray-600"
-                >
-                  <span>Tax (<span id="Tax">0</span>%):</span>
-                  <span class="font-semibold"
-                    >$<span id="TotalWithTax">0</span></span
-                  >
-                </div>
-                <div
-                  class="flex justify-between text-xl font-bold text-orange-600 pt-2 border-t"
-                >
-                  <span>Total:</span>
-                  <span>$<span id="Total">0</span></span>
-                </div>
+              <div class="flex flex-col gap-2 pt-1">
+                <button onclick="processOrder()" class="w-full min-h-11 px-4 rounded bg-blue-700 hover:bg-blue-800 text-white font-semibold transition">Process order</button>
+                <button onclick="clearCart()" class="w-full min-h-11 px-4 rounded bg-white border border-gray-200 hover:border-gray-400 font-semibold transition">Clear cart</button>
               </div>
-
-              <!-- Checkout Button -->
-              <button
-                onclick="processOrder()"
-                class="w-full mt-4 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition transform hover:scale-105 flex items-center justify-center"
-              >
-                <i class="fas fa-check-circle mr-2"></i>Process Order
-              </button>
-
-              <!-- Clear Cart -->
-              <button
-                onclick="clearCart()"
-                class="w-full mt-2 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition flex items-center justify-center"
-              >
-                <i class="fas fa-trash mr-2"></i>Clear Cart
-              </button>
             </div>
-          </div>
+          </aside>
         </div>
-      </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8 mt-12">
-      <div class="container mx-auto px-4 text-center">
-        <p class="text-lg">
-          Thank you for choosing
-          <span class="text-orange-500 font-bold">Tasty Bites</span>!
-        </p>
-        <p class="text-gray-400 mt-2">&copy; 2024 All rights reserved.</p>
-      </div>
-    </footer>
-
+      </main>
+      <footer class="border-t border-gray-200 bg-white mt-12">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-gray-600">
+          <p>Thank you for dining with Tasty Bites Restaurant.</p><p>© 2026 Tasty Bites Restaurant. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
     <script src="main.js"></script>
     <script>
       // Menu item data with images
       const menuItems = [
-        { name: "Burger", price: 50, image: "images/burger1.jpeg" },
-        { name: "Fries", price: 15, image: "images/fries.jpeg" },
-        { name: "Cheese", price: 20, image: "images/cheese.jpeg" },
-        { name: "Tea", price: 12, image: "images/Tea.jpeg" },
-        { name: "Juice", price: 25, image: "images/Juice.jpeg" },
-        { name: "Pizza", price: 80, image: "images/Pizza.jpeg" },
-        { name: "Salad", price: 30, image: "images/Salad.jpeg" },
-        { name: "Hot Dog", price: 25, image: "images/Hot Dog.jpeg" },
+        { name: "Burger", price: 50, image: "https://lh3.googleusercontent.com/aida/ALJJyrCpNIJ8viibssze9F3xXZ6A7NIfkY2aDV7-RvPmk7ENpDMZs_Prke-oXj979Xw4ZmfePChGIJhqBwFGMn5FS0PxTN59yWLoAdw5AZBYQIEM2-irGxTMJNDFuWlXFUEFb0R1XhmuP-q5XwabnVh4a5BZYaVUQIzR_z7GEPlB7AO6YjDOB3SfkMl8Jz8VjLky32cYuvS5Ll-ftpthlzFUdw6Rq7qbrCHarguliFVfKPA" },
+        { name: "Fries", price: 15, image: "https://lh3.googleusercontent.com/aida/ALJJyrDw0rvi37pfTAXfqMivTd5TXYi4aPBAL73c1lzcNMG20pX8HkT1hPUygGlwDUJ511xmK62HkQJGbUCoOJLd9zh9ILYzg1kk2rTFn6S5fwIWVumtTBXgN5q3G6faZEK208L1b5EFNYWwi_WvtSpoBeXjqcm8l3qKZEvKPkgMAZsdy2U_-4bE9UDPDJ2BTmoQR_OpVnBbjx0ND3FOTlwl8f4iV_5KS46ndtLqs-JoFw" },
+        { name: "Cheese", price: 20, image: "https://lh3.googleusercontent.com/aida/ALJJyrB41lPKAB3rBMMHk9M5ZIjuH3aOXYISG0rErrBgxVb0Pl8Dngo2NYQMoJEMRCBBsneOBaMSs0QyVqQwjw7t5DRplHUJswKC4zUxzyj1cY3LClj_JrsmDzZrUtmz0cx1VsrCBp79OvBGpYP2FLgKUtJLiQFM8HYhF9LBp-9duYlno7wfMQWgmf2JcXlgtO--F-fqWcJNDNYBd2bIab14qR5SyaIqxySZzYIPm79V6z3D" },
+        { name: "Tea", price: 12, image: "https://lh3.googleusercontent.com/aida/ALJJyrC9HPcFO3cYGz7wuZvxwkc1xBMmci5PA2vn2Bl6xIuFFJjZ1jQ4XXKP5Fa3wANgBX8uQ29Wjg_vfgHqktiggy25puxOUUb3rcaLAKECfZlFESZge5s5hwV8GM5YwooN0rtJkiSFtmA4YjjjRvoyd1IBw3NCGU7XFyIfQJ_cmaDNKCJegZQdUE24WE4qcCQIDnu6Nk445JrbD4H0CDhwEGV3O3PeHl_SDLsf3tw" },
+        { name: "Juice", price: 25, image: "https://lh3.googleusercontent.com/aida/ALJJyrDioFO4oOOfYkFl9eHHq0G6ntMYL1ZDSjjLHtyzJv21dslcobz4V43HbbvQ4E95QMZD7EpbCJ2ZApEUgU6eZi8OPL-JRGY1qOZ0OjD7ayM-tVUTdp8I_v0-mkje5lttMUCR6kYkI80xCDgpIPEFxQjMNGphol3a6Ze8woJTseWUSkad9DWd_S7AXLMK_2lsT2Xy8ntRFlmL0NwJOlrsaPwf4ecL8dRMt8IDKoOwuqA" },
+        { name: "Pizza", price: 80, image: "https://lh3.googleusercontent.com/aida/ALJJyrAVF2iqBMG8Q-z9oCifnY4WPcA3BNjQTvNERNXbfVxtqmIjyxhn4wRLiSeY8fGXliP3jw68OJjb_b1f7M4jS7ZlBFat8j-x7VwJ6nmsJed1bRmihII0LdLawun_4A27XmzNzrdHDYgzGZqyIs80E-GErjbR_7Jiaxe-yySwNTMDZU2r8eL276G2M2-xy3pYvetHwlHlq0cYW0-fJdx8d8Lxy4uqDihknZhUgQk8xQ" },
+        { name: "Salad", price: 30, image: "https://lh3.googleusercontent.com/aida/ALJJyrBihIM-j2wkuJVHp8vUb5utn5J3vprR-z_bGM8zPNo19ZhbW1Y-SPoT-PWhcZ90lmyeue67Cvs0pxh2KekTnb_J_lK2NnjXjxeL0RMYrbdDY_OQnbZdidGyZ2k-HyHQFZp5UFX6s0glP1KTSictNE0wHdAL_npKkIVv8RydRzKetdp2olL1Hu6nYSkPZM7r9agHn7TMQdcDnoHhTnDY4ykfUzWNc8XGzU-UDMDGEXE" },
+        { name: "Hot Dog", price: 25, image: "https://lh3.googleusercontent.com/aida/ALJJyrC9LWit2qc1oLAKhiXMnR_pdo6KhBn7JtDFJj77adA_zsU688CfEyptmt2YoRwM-nQrgrp8W9Egi5ADfr07ryApurdpMsXCkQlE1NpH510Gay-h4pp19v9hp-ARxqFDo0j0XFjmmeJgzqAa2E6_I8Pp6VdeEQH3e1fzRbsWjKgz_frOZ5UqrhPlsp4f6X-8GSjiLzEl4XrquMKXWZSPZ6RqFNNvLLhXJ7kmZu_mCOAoyg" },
         {
           name: "Chicken Wings",
           price: 35,
-          image: "images/Chicken Wings.jpeg",
+          image: "https://lh3.googleusercontent.com/aida/ALJJyrBmc17BIw9IlrZqT1pPRC9SqXVmhLgl31qDNdPdMw3kc9m7jy6oze1ZKMUWd42Fw-uqm-z9LvJKBwf5cnCqVHvY0whQREjLbmE_BOqsojxPPOFNXvrwequjGPotzrbbRQ08R_Me2YxA6XimYTbggvzqoFGcTeg6ruSzuW99itT9hvLKD8dt2LArE1qoZKT7Y_Es9dIwwVPOZqNLxPi179qfte_MipXk7DZ7V8D8nfPthBDfhj-1",
         },
-        { name: "Soda", price: 10, image: "images/Soda.jpeg" },
-        { name: "Coffee", price: 15, image: "images/Coffee.jpeg" },
-        { name: "Pasta", price: 45, image: "images/Pasta.jpeg" },
+        { name: "Soda", price: 10, image: "https://lh3.googleusercontent.com/aida/ALJJyrAWVxUZuizco0ThgCuSpkGgz5fZpetJpajvg_zMf2P6tam-tSeDwzqpkP7dsLC8cMPkSmwQIRiQiNf1o_l9Teqjo3e24HpNZp4RJO8dgIiHCZrwvqQeS7-6POPUG9iHsgcxLU-8zKr50lx1d1THq2ZovJtj-Hrr6GJbk64GbE5gwXha6cfODgMP-24o3LRe9x66XOmeUBXVoNbc4bkNOjpdC6T0LK5E-DoJHC0u5A" },
+        { name: "Coffee", price: 15, image: "https://lh3.googleusercontent.com/aida/ALJJyrBkp7weA_Ieetxijm32SY-Xfa_sPvzPBc_zPeUexScbEnNnCXQshFZog24v057od_ySUXXNEpUUCQ_tZ_cl4f8h4q5XPyF9SPV4rl0lY8bD8Andkrs23UJiELLoQr6-Dr2y1VITxggb2dgbojWv9SOb6-enlAKQUklRVe-zHkYhjWkQ1bCv7r2jgMYlSfOkj04SMddUBjNnaJRJKfG2LXyR0vAGp2fhLybkPKn3gio" },
+        { name: "Pasta", price: 45, image: "https://lh3.googleusercontent.com/aida/ALJJyrAOZKT-Ee1N0LiVqV1hdA7Gtk-6Dy9ajj_YVQxyfYO3DXm4H-Uof96fM7b0e9MYVT2v29N28Tg-q70iKsg1YVAVpK0fQ_0LeaMPqVwRZx3d3dUeLKXKLAHek8soirvgVRHnVTrHWmvGxSJsxIvT7UeiwNGklbig7O1g62DdjLu4gYrSPyFHxRqSTXPbP-r2nzHNugcYbarZJOynN6sIBuFJoAEctdGSRsLVPbi4vvg" },
       ];
 
       // Render menu items
@@ -201,28 +105,28 @@
         menuGrid.innerHTML = menuItems
           .map(
             (item, index) => `
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group">
-                    <div class="relative">
-                        <img src="${item.image}" alt="${item.name}" class="w-full h-32 object-cover group-hover:scale-110 transition duration-300" onerror="this.src='https://via.placeholder.com/200x128?text=${item.name}'">
-                        <button onclick="Heart(${index})" id="Heart${index}" class="absolute top-2 right-2 text-white hover:text-red-500 transition">
-                            <i class="fas fa-heart text-xl"></i>
+                <div class="bg-white border border-gray-200 hover:border-gray-400 rounded-xl p-4 flex flex-col justify-between gap-3 h-full transition group">
+                    <div class="relative aspect-[4/3] w-full rounded bg-gray-100 overflow-hidden border border-gray-200">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/200x128?text=${item.name}'">
+                        <button onclick="Heart(${index})" id="Heart${index}" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-white border border-gray-200 hover:border-gray-400 flex items-center justify-center transition">
+                            <i class="fas fa-heart text-lg"></i>
                         </button>
                     </div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-gray-800 text-lg">${item.name}</h3>
+                    <div class="flex flex-col gap-3">
+                        <h3 class="font-semibold text-gray-900 text-lg">${item.name}</h3>
                         <div class="flex justify-between items-center mt-2">
-                            <span class="text-orange-600 font-bold text-xl">$${item.price}</span>
+                            <span class="text-gray-600 font-semibold text-sm">$${item.price}</span>
                             <div class="flex items-center gap-2">
-                                <button onclick="RemoveItems('${item.name}')" class="w-8 h-8 bg-red-500 hover:bg-red-600 text-white rounded-full transition">
+                                <button onclick="RemoveItems('${item.name}')" class="w-8 h-9 rounded border border-gray-200 flex items-center justify-center transition hover:border-gray-400">
                                     <i class="fas fa-minus"></i>
                                 </button>
-                                <span id="${item.name}" class="w-8 text-center font-bold">0</span>
-                                <button onclick="AdItems('${item.name}')" class="w-8 h-8 bg-orange-600 hover:bg-orange-700 text-white rounded-full transition">
+                                <span id="${item.name}" class="min-w-7 h-9 px-1 rounded bg-gray-100 text-gray-900 font-semibold flex items-center justify-center">0</span>
+                                <button onclick="AdItems('${item.name}')" class="w-8 h-9 rounded border border-gray-200 bg-white text-gray-900 flex items-center justify-center transition hover:border-gray-400">
                                     <i class="fas fa-plus"></i>
                                 </button>
                             </div>
                         </div>
-                        <button onclick="AdItems('${item.name}')" class="w-full mt-3 bg-orange-600 hover:bg-orange-700 text-white py-2 rounded-lg transition">
+                        <button onclick="AdItems('${item.name}')" class="flex-1 h-9 px-3 rounded bg-blue-700 hover:bg-blue-800 text-white font-semibold flex items-center justify-center transition">
                             <i class="fas fa-cart-plus mr-2"></i>Add to Cart
                         </button>
                     </div>
